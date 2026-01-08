@@ -369,6 +369,108 @@ html, body, #root {
       0 0 50px var(--primary-glow);
   }
 }
+
+/* Countdown Timer Styles */
+.countdown-timer {
+  margin: 2rem 0;
+  padding: 1.5rem 2rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 1rem;
+  border: 2px solid var(--primary-glow);
+  box-shadow: 
+    0 0 30px rgba(255, 0, 102, 0.3),
+    inset 0 0 20px rgba(255, 0, 102, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.countdown-title {
+  font-size: 1rem;
+  color: var(--accent-glow);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.countdown-units {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 1rem;
+}
+
+.countdown-value {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 
+    0 0 20px var(--primary-glow),
+    0 0 40px var(--secondary-glow);
+  font-family: 'Courier New', monospace;
+  line-height: 1;
+  animation: countdownPulse 1s ease-in-out infinite;
+}
+
+.countdown-label {
+  font-size: 0.7rem;
+  color: var(--secondary-glow);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.5rem;
+}
+
+.countdown-separator {
+  font-size: 2.5rem;
+  color: var(--primary-glow);
+  font-weight: bold;
+  animation: separatorBlink 1s ease-in-out infinite;
+}
+
+@keyframes countdownPulse {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.02);
+    opacity: 0.9;
+  }
+}
+
+@keyframes separatorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@media (max-width: 600px) {
+  .countdown-timer {
+    padding: 1rem;
+  }
+  
+  .countdown-value {
+    font-size: 2rem;
+  }
+  
+  .countdown-separator {
+    font-size: 1.5rem;
+  }
+  
+  .countdown-unit {
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .countdown-label {
+    font-size: 0.6rem;
+  }
+}
+
 .hero-cta {
   margin-top: 2rem;
   font-size: 1.3rem;
