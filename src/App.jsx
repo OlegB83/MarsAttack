@@ -246,7 +246,12 @@ const translations = {
     searchPlaceholder: 'Search items...',
     all: 'All',
     active: 'Active',
-    inactive: 'Inactive'
+    inactive: 'Inactive',
+    countdownTitle: 'MARTIAN INVASION BEGINS IN',
+    days: 'DAYS',
+    hours: 'HOURS',
+    minutes: 'MINUTES',
+    seconds: 'SECONDS'
   },
   RU: {
     heroTitle: 'НАПАДЕНИЕ МАРСА!',
@@ -310,9 +315,71 @@ const translations = {
     searchPlaceholder: 'Поиск элементов...',
     all: 'Все',
     active: 'Активные',
-    inactive: 'Неактивные'
+    inactive: 'Неактивные',
+    countdownTitle: 'ДО ВТОРЖЕНИЯ МАРСИАН ОСТАЛОСЬ',
+    days: 'ДНЕЙ',
+    hours: 'ЧАСОВ',
+    minutes: 'МИНУТ',
+    seconds: 'СЕКУНД'
   }
 };
+
+function CountdownTimer({ t }) {
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  useEffect(() => {
+    // Set invasion date to 30 days from now
+    const invasionDate = new Date();
+    invasionDate.setDate(invasionDate.getDate() + 30);
+    invasionDate.setHours(0, 0, 0, 0);
+
+    const calculateTimeLeft = () => {
+      const now = new Date();
+      const difference = invasionDate - now;
+
+      if (difference > 0) {
+        setTimeLeft({
+          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+          minutes: Math.floor((difference / 1000 / 60) % 60),
+          seconds: Math.floor((difference / 1000) % 60)
+        });
+      }
+    };
+
+    calculateTimeLeft();
+    const timer = setInterval(calculateTimeLeft, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="countdown-timer">
+      <div className="countdown-title">{t.countdownTitle}</div>
+      <div className="countdown-units">
+        <div className="countdown-unit">
+          <span className="countdown-value">{String(timeLeft.days).padStart(2, '0')}</span>
+          <span className="countdown-label">{t.days}</span>
+        </div>
+        <div className="countdown-separator">:</div>
+        <div className="countdown-unit">
+          <span className="countdown-value">{String(timeLeft.hours).padStart(2, '0')}</span>
+          <span className="countdown-label">{t.hours}</span>
+        </div>
+        <div className="countdown-separator">:</div>
+        <div className="countdown-unit">
+          <span className="countdown-value">{String(timeLeft.minutes).padStart(2, '0')}</span>
+          <span className="countdown-label">{t.minutes}</span>
+        </div>
+        <div className="countdown-separator">:</div>
+        <div className="countdown-unit">
+          <span className="countdown-value">{String(timeLeft.seconds).padStart(2, '0')}</span>
+          <span className="countdown-label">{t.seconds}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function App() {
   /** @type {[boolean, Function]} */
@@ -523,6 +590,7 @@ function HomePage({ t, setCurrentPage, showPopup }) {
           <p className="hero-subtitle">
             {t.heroSubtitle}
           </p>
+          <CountdownTimer t={t} />
           <div className="hero-buttons">
             <button 
               className="btn btn-primary" 
