@@ -497,6 +497,72 @@ function HomePage({ t, setCurrentPage, showPopup }) {
     <>
       {/* Hero Section */}
       <section id="hero" className="hero">
+        {/* Funny floating texts */}
+        <div style={{
+          position: 'absolute',
+          top: '20%',
+          left: '10%',
+          color: '#00ff00',
+          fontSize: '1.2rem',
+          fontWeight: 'bold',
+          animation: 'float 3s ease-in-out infinite',
+          textShadow: '0 0 10px #00ff00',
+          zIndex: 1
+        }}>
+          🛸 We come in peace... Just kidding! 👽
+        </div>
+        <div style={{
+          position: 'absolute',
+          top: '30%',
+          right: '15%',
+          color: '#ff0000',
+          fontSize: '1rem',
+          fontWeight: 'bold',
+          animation: 'float 4s ease-in-out infinite 0.5s',
+          textShadow: '0 0 10px #ff0000',
+          zIndex: 1
+        }}>
+          ⚡ Your WiFi password is... disappointing ⚡
+        </div>
+        <div style={{
+          position: 'absolute',
+          bottom: '25%',
+          left: '15%',
+          color: '#00ffff',
+          fontSize: '1.1rem',
+          fontWeight: 'bold',
+          animation: 'float 3.5s ease-in-out infinite 1s',
+          textShadow: '0 0 10px #00ffff',
+          zIndex: 1
+        }}>
+          🌌 We traveled 140 million miles for THIS?! 🌌
+        </div>
+        <div style={{
+          position: 'absolute',
+          top: '60%',
+          right: '20%',
+          color: '#ffff00',
+          fontSize: '0.9rem',
+          fontWeight: 'bold',
+          animation: 'float 4.5s ease-in-out infinite 1.5s',
+          textShadow: '0 0 10px #ffff00',
+          zIndex: 1
+        }}>
+          🚀 ACK ACK ACK! (Translation: Nice planet, we'll take it) 🚀
+        </div>
+        <div style={{
+          position: 'absolute',
+          top: '15%',
+          right: '25%',
+          color: '#ff00ff',
+          fontSize: '1rem',
+          fontWeight: 'bold',
+          animation: 'float 3.8s ease-in-out infinite 2s',
+          textShadow: '0 0 10px #ff00ff',
+          zIndex: 1
+        }}>
+          👾 Your cats have been working for us all along 👾
+        </div>
         {/* Animated stars background */}
         <svg className="hero-bg-anim" width="100%" height="100%" viewBox="0 0 1440 600" preserveAspectRatio="none">
           <circle cx="200" cy="100" r="2.5" fill="#fff" opacity="0.7">
