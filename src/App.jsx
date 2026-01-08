@@ -918,10 +918,15 @@ function invadeEarth() {
           <h2>Semantic Elements</h2>
           <article className="demo-article">
             <header>
-              <h3>Breaking News: Martian Fleet Approaches Earth</h3>
+              <h3>🚨 URGENT: Red Planet Armada Detected En Route to Earth!</h3>
               <time dateTime="2024-03-15">March 15, 2024</time>
             </header>
-            <p>In a shocking turn of events, our deep space monitoring stations have detected a massive Martian fleet approaching Earth...</p>
+            <p>BREAKING: Multiple astronomical observatories have confirmed an unprecedented Martian invasion force descending upon our planet! 
+            The crimson fleet, consisting of over 10,000 spacecraft, has breached Earth's orbit. Witnesses report massive flying saucers 
+            deploying terrifying death rays while broadcasting the ominous war cry "ACK ACK ACK!" across all radio frequencies. 
+            World leaders are scrambling to respond, but our primitive weaponry appears laughably ineffective against their advanced 
+            alien technology. Citizens are advised to remain calm, avoid sudden movements, and prepare for immediate brain extraction 
+            procedures. Remember: resistance is futile, but surrender is encouraged!</p>
             <aside>
               <h4>Related Links</h4>
               <ul>
